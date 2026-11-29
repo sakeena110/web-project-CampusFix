@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="CampusFix campus issue reporting and resolution portal"><title>CampusFix | Campus Care, Connected</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">C<span>F</span></span>
+      <div><strong>CampusFix</strong><small>CAMPUS COMMUNITY PLATFORM</small></div>
+    </div>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="login">
+      <input id="userName" placeholder="Your name" maxlength="40" aria-label="Your name">
+      <button id="adminLoginBtn" type="button" class="btn-admin">Admin login</button>
+      <div id="adminBar" class="admin-bar" hidden>
+        <span class="admin-chip">Admin · <b id="adminName"></b></span>
+        <button id="adminsBtn" type="button" class="btn-admin">Manage admins</button>
+        <button id="changePwBtn" type="button" class="btn-admin">Change password</button>
+        <button id="logoutBtn" type="button" class="btn-admin">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="welcome-line"><span class="live-dot"></span> CAMPUSFIX <span class="welcome-sep">/</span> SMART CAMPUS ISSUE REPORTING <span class="welcome-right">A BETTER CAMPUS, TOGETHER</span></div>
+    <!-- STUDENT: submit -->
+    <section id="view-submit" class="view" hidden>
+      <div class="page-head">
+        <div class="hero-copy"><div class="eyebrow">CAMPUS CARE / STUDENT PORTAL</div><h1>Make your campus<br><em>a better place.</em></h1><p>Spot something that needs attention? Share it with us. We’ll make sure it gets noticed.</p><div class="hero-meta"><span><i></i> STUDENT-POWERED CAMPUS CARE</span><span>REPORT&nbsp; · &nbsp;TRACK&nbsp; · &nbsp;IMPROVE</span></div></div>
+        <div class="hero-photo"><img src="campus-photo.jpg" alt="Institute of Business Administration campus building, Khairpur Campus"><div class="photo-tag"><b>IBA</b><span>YOUR CAMPUS<br>YOUR COMMUNITY</span></div></div>
+      </div>
+      <div class="form-intro"><div><span class="section-number">01 / REPORT DETAILS</span><h2>Tell us what’s happening</h2><p>A few details help the right team take action.</p></div><div class="form-illustration" aria-hidden="true"><span>✳</span><small>YOUR CAMPUS<br>YOUR VOICE</small></div></div>
+      <form id="complaintForm" class="card form-grid" novalidate>
+        <div class="field">
+          <label for="category">Issue category</label>
+          <select id="category"><option value="">Choose a category…</option></select>
+          <small class="err" data-for="category"></small>
+        </div>
+        <div class="field">
+          <label for="severity">How serious is it?</label>
+          <select id="severity">
+            <option>Low</option><option selected>Medium</option><option>High</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Location <span class="muted">(click a place on the campus map)</span></label>
+          <div class="map-panel">
+            <div class="map-panel-head"><div><span class="map-kicker">CAMPUS DIRECTORY</span><strong>Campus location plan</strong><small>Select a floor or facility to set the report location.</small></div><span class="map-north" aria-hidden="true">N <b>↑</b></span></div>
+            <div class="map-wrap"><svg id="campusMap" viewBox="0 0 900 540" role="group" aria-label="Campus plan. Select a floor or facility."></svg></div>
+            <div class="map-legend"><span><i class="legend-academic"></i> Building floors</span><span><i class="legend-facility"></i> Campus facilities</span><span class="map-scale">SCHEMATIC CAMPUS PLAN</span></div>
+          </div>
+          <div class="loc-row">
+            <input id="location" readonly placeholder="No place selected yet" aria-label="Selected place">
+            <input id="spot" maxlength="40" placeholder="Room / spot, e.g. Room 12" aria-label="Room or spot">
+          </div>
+          <small class="err" data-for="location"></small>
+        </div>
+
+        <div class="field full">
+          <label for="description">Describe the problem</label>
+          <textarea id="description" rows="4" maxlength="300" placeholder="What is wrong, and since when?"></textarea>
+          <div class="meta"><small class="err" data-for="description"></small><small id="descCount" class="muted">0/300</small></div>
+        </div>
+
+        <div class="field full">
+          <label for="image">Photo <span class="muted">(optional, JPG / PNG / WebP)</span></label>
+          <input type="file" id="image" accept="image/png,image/jpeg,image/webp">
+          <small class="err" data-for="image"></small>
+          <div id="previewBox" class="preview" hidden>
+            <img id="preview" alt="Preview of the selected photo">
+            <button type="button" id="removeImg" class="btn ghost">Remove photo</button>
+          </div>
+        </div>
+
+        <div class="actions full">
+          <button type="submit" class="btn primary">Submit complaint</button>
+          <button type="button" id="clearForm" class="btn ghost">Clear form</button>
+        </div>
+      </form>
+      <div id="submitResult" class="card result" hidden></div>
+    </section>
+
+    <!-- STUDENT: history -->
+    <section id="view-my" class="view" hidden>
+      <div class="page-head">
+        <div class="hero-copy"><div class="eyebrow">YOUR CAMPUS ACTIVITY</div><h1>Your reports.<br><em>Your impact.</em></h1><p>Everything you reported or joined. Open a row to see the timeline and leave feedback.</p><div class="hero-meta"><span><i></i> STUDENT-POWERED CAMPUS CARE</span><span>REPORT&nbsp; · &nbsp;TRACK&nbsp; · &nbsp;IMPROVE</span></div></div>
+        <div class="hero-photo"><img src="campus-photo.jpg" alt="Institute of Business Administration campus building, Khairpur Campus"><div class="photo-tag"><b>IBA</b><span>YOUR CAMPUS<br>YOUR COMMUNITY</span></div></div>
+      </div>
+      <div id="my-toolbar"></div>
+      <div id="my-list"></div>
+    </section>
+
+    <!-- ADMIN: dashboard -->
+    <section id="view-dashboard" class="view" hidden>
+      <div class="page-head">
+        <div class="hero-copy"><div class="eyebrow">CAMPUS OPERATIONS</div><h1>See what needs<br><em>your attention.</em></h1><p>Live overview of complaints across campus.</p><div class="hero-meta"><span><i></i> STUDENT-POWERED CAMPUS CARE</span><span>REPORT&nbsp; · &nbsp;TRACK&nbsp; · &nbsp;IMPROVE</span></div></div>
+        <div class="hero-photo"><img src="campus-photo.jpg" alt="Institute of Business Administration campus building, Khairpur Campus"><div class="photo-tag"><b>IBA</b><span>YOUR CAMPUS<br>YOUR COMMUNITY</span></div></div>
+      </div>
+      <div id="dash-alerts"></div>
+      <div id="dash-cards" class="cards"></div>
+      <div class="grid-2">
+        <div class="card"><h2>Complaints by status</h2><div id="chart-status" class="donut-wrap"></div></div>
+        <div class="card"><h2>Complaints by priority</h2><div id="chart-priority"></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>Reports by category</h2><div id="chart-category"></div></div>
+        <div class="card"><h2>Needs attention first</h2><div id="dash-urgent"></div></div>
+      </div>
+    </section>
+
+    <!-- ADMIN: all complaints -->
+    <section id="view-all" class="view" hidden>
+      <div class="page-head">
+        <div class="hero-copy"><div class="eyebrow">ISSUE MANAGEMENT</div><h1>Every report,<br><em>moving forward.</em></h1><p>Search, filter and sort. Open a row to update its status.</p><div class="hero-meta"><span><i></i> STUDENT-POWERED CAMPUS CARE</span><span>REPORT&nbsp; · &nbsp;TRACK&nbsp; · &nbsp;IMPROVE</span></div></div>
+        <div class="hero-photo"><img src="campus-photo.jpg" alt="Institute of Business Administration campus building, Khairpur Campus"><div class="photo-tag"><b>IBA</b><span>YOUR CAMPUS<br>YOUR COMMUNITY</span></div></div>
+      </div>
+      <div id="all-toolbar"></div>
+      <div id="all-list"></div>
+    </section>
+
+    <!-- ADMIN: analytics -->
+    <section id="view-analytics" class="view" hidden>
+      <div class="page-head">
+        <div class="hero-copy"><div class="eyebrow">CAMPUS INSIGHTS</div><h1>Better data.<br><em>Better decisions.</em></h1><p>Where problems repeat and how fast they are resolved.</p><div class="hero-meta"><span><i></i> STUDENT-POWERED CAMPUS CARE</span><span>REPORT&nbsp; · &nbsp;TRACK&nbsp; · &nbsp;IMPROVE</span></div></div>
+        <div class="hero-photo"><img src="campus-photo.jpg" alt="Institute of Business Administration campus building, Khairpur Campus"><div class="photo-tag"><b>IBA</b><span>YOUR CAMPUS<br>YOUR COMMUNITY</span></div></div>
+      </div>
+      <div id="an-cards" class="cards"></div>
+      <div class="grid-2">
+        <div class="card"><h2>Most reported locations</h2><div id="an-locations"></div></div>
+        <div class="card"><h2>Most frequent issues</h2><div id="an-categories"></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h2>Average resolution time by category</h2><div id="an-restime"></div></div>
+        <div class="card"><h2>Recurring issues (last 7 days)</h2><div id="an-recurring"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="footer-line">CAMPUSFIX <i>✳</i> BETTER CAMPUS, TOGETHER · YOUR REPORTS STAY IN THIS BROWSER</span>
+    <button id="resetDemo" class="btn ghost small" type="button" hidden>Reset demo data</button>
+  </footer>
+
+  <dialog id="detail" aria-label="Complaint details"></dialog>
+
+  <!-- Admin sign in -->
+  <dialog id="loginDlg" class="auth-dlg" aria-labelledby="loginTitle">
+    <form id="loginForm" class="auth-form" novalidate autocomplete="off">
+      <h2 id="loginTitle">Admin sign in</h2>
+      <p class="muted">Only university management can update complaints. Students do not need to sign in.</p>
+      <label for="loginUser">Username</label>
+      <input id="loginUser" maxlength="40" autocomplete="username">
+      <label for="loginPass">Password</label>
+      <input id="loginPass" type="password" maxlength="64" autocomplete="current-password">
+      <label class="check"><input type="checkbox" id="showPw"> Show password</label>
+      <small id="loginErr" class="err" role="alert"></small>
+      <div class="auth-actions">
+        <button type="button" id="loginCancel" class="btn ghost">Cancel</button>
+        <button type="submit" class="btn primary">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Manage admins -->
+  <dialog id="adminsDlg" class="auth-dlg" aria-labelledby="adminsTitle">
+    <div class="auth-form">
+      <h2 id="adminsTitle">Manage admins</h2>
+      <p class="muted">Every admin signs in with their own username and password. Only a signed-in admin can add or remove admins.</p>
+      <ul id="adminList" class="admin-list"></ul>
+      <form id="addAdminForm" novalidate autocomplete="off">
+        <h3>Add a new admin</h3>
+        <label for="newAdminUser">Username</label>
+        <input id="newAdminUser" maxlength="20" autocomplete="off">
+        <label for="newAdminPass">Password <span class="muted">(8+ characters, letter and number)</span></label>
+        <input id="newAdminPass" type="password" maxlength="64" autocomplete="new-password">
+        <label for="newAdminPass2">Repeat password</label>
+        <input id="newAdminPass2" type="password" maxlength="64" autocomplete="new-password">
+        <small id="adminsErr" class="err" role="alert"></small>
+        <div class="auth-actions">
+          <button type="button" id="adminsClose" class="btn ghost">Close</button>
+          <button type="submit" class="btn primary">Add admin</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Change password -->
+  <dialog id="pwDlg" class="auth-dlg" aria-labelledby="pwTitle">
+    <form id="pwForm" class="auth-form" novalidate autocomplete="off">
+      <h2 id="pwTitle">Change admin password</h2>
+      <label for="pwCurrent">Current password</label>
+      <input id="pwCurrent" type="password" maxlength="64" autocomplete="current-password">
+      <label for="pwNew">New password <span class="muted">(8+ characters, letter and number)</span></label>
+      <input id="pwNew" type="password" maxlength="64" autocomplete="new-password">
+      <label for="pwAgain">Repeat new password</label>
+      <input id="pwAgain" type="password" maxlength="64" autocomplete="new-password">
+      <small id="pwErr" class="err" role="alert"></small>
+      <div class="auth-actions">
+        <button type="button" id="pwCancel" class="btn ghost">Cancel</button>
+        <button type="submit" class="btn primary">Save password</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
